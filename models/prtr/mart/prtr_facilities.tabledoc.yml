@@ -1,13 +1,24 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: PRTR の届出をした事業所
-description: |-
-  化学物質の排出量・移動量の届出制度（PRTR）で、届出をした事業所の一覧です。1 行が 1 つの事業所の 1 年度の届出で、2001 年度から収録しています。
+title:
+  ja: PRTR の届出をした事業所
+  en: Business establishments that submitted PRTR notifications
+description:
+  ja: |-
+    化学物質の排出量・移動量の届出制度（PRTR）で、届出をした事業所の一覧です。1 行が 1 つの事業所の 1 年度の届出で、2001 年度から収録しています。
 
-  - 物質ごとの排出量・移動量は prtr.releases_and_transfers にあり、report_number で結べます
-  - report_number は年度ごとに変わります。年度をまたいで事業所をつなぐ番号はないので、事業者名・事業所名・所在地で照合してください。前回から名前が変わった事業所は、previous_ で始まる列に前の名前があります
-  - 法人番号は 2023 年度から（ほぼ全部の行）です
-  - 届出者は、届出をした法人や個人です。事業所の事業者と違うことがあります。代表者の氏名は収録していません
-  - 前の年度のデータも、毎年の公表のときに修正されることがあります
+    - 物質ごとの排出量・移動量は prtr.releases_and_transfers にあり、report_number で結べます
+    - report_number は年度ごとに変わります。年度をまたいで事業所をつなぐ番号はないので、事業者名・事業所名・所在地で照合してください。前回から名前が変わった事業所は、previous_ で始まる列に前の名前があります
+    - 法人番号は 2023 年度から（ほぼ全部の行）です
+    - 届出者は、届出をした法人や個人です。事業所の事業者と違うことがあります。代表者の氏名は収録していません
+    - 前の年度のデータも、毎年の公表のときに修正されることがあります
+  en: |-
+    A list of the business establishments that submitted notifications under the Pollutant Release and Transfer Register (PRTR), the notification system for releases and transfers of chemical substances. One row is one notification of one business establishment for one fiscal year. Data from fiscal 2001 onward.
+
+    - Releases and transfers by substance are in prtr.releases_and_transfers, which you can join by report_number
+    - report_number changes every fiscal year. There is no number that links business establishments across fiscal years, so match them by business operator name, establishment name, and location. For establishments whose name changed since the previous time, the former name is in the columns starting with previous_
+    - Corporate numbers are available from fiscal 2023 (in almost all rows)
+    - The notifier is the corporation or individual that submitted the notification. It can differ from the business operator of the establishment. Names of representatives are not included
+    - Data for earlier fiscal years can also be revised at each annual publication
 primary_key:
   - report_number
 sources:

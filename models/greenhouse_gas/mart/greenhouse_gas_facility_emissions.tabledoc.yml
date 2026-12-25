@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 事業所別の温室効果ガス排出量
-description: |-
-  特定排出者が事業所ごとに報告した排出量です。1 行が 1 つの事業所の 1 年度で、2021 年度から収録しています。
+title:
+  ja: 事業所別の温室効果ガス排出量
+  en: Greenhouse gas emissions by business establishment
+description:
+  ja: |-
+    特定排出者が事業所ごとに報告した排出量です。1 行が 1 つの事業所の 1 年度で、2021 年度から収録しています。
 
-  - 載っているのは、エネルギー使用量や排出量が基準を超える事業所（特定事業所）だけです。事業所の合計は、その事業者の greenhouse_gas.company_emissions の値より小さくなることがあります
-  - 事業所に付くコードはありません。年度をまたいで事業所をつなぐときは emitter_code と facility_name を使います。事業所の名前が変わるとつながりません
-  - 所在地は市区町村までです
-  - 法人番号は 2023 年度から全部の行にあり、2021 年度と 2022 年度はほとんど空です
+    - 載っているのは、エネルギー使用量や排出量が基準を超える事業所（特定事業所）だけです。事業所の合計は、その事業者の greenhouse_gas.company_emissions の値より小さくなることがあります
+    - 事業所に付くコードはありません。年度をまたいで事業所をつなぐときは emitter_code と facility_name を使います。事業所の名前が変わるとつながりません
+    - 所在地は市区町村までです
+    - 法人番号は 2023 年度から全部の行にあり、2021 年度と 2022 年度はほとんど空です
+  en: |-
+    Emissions that specified emitters reported for each business establishment. One row is one fiscal year of one business establishment. Data from fiscal 2021 onward.
+
+    - Only business establishments whose energy use or emissions exceed the thresholds (specified business establishments) are listed. The total of the business establishments can be smaller than the value of the business operator in greenhouse_gas.company_emissions
+    - Business establishments have no code. Use emitter_code and facility_name to link them across fiscal years. The link is lost if the name of a business establishment changes
+    - Locations go down to the municipality
+    - The corporate number is present in all rows from fiscal 2023, and is mostly empty in fiscal 2021 and 2022
 primary_key:
   - fiscal_year
   - emitter_code

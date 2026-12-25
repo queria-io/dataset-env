@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 行政事業レビューが挙げる計画・通知等の PDF
-description: |-
-  行政事業レビューのシートが「関係する計画・通知等」に挙げる URL のうち、環境省のサイト（www.env.go.jp）の PDF の一覧です。1 行が 1 つの URL で、2024 年度のシートから収録しています。
+title:
+  ja: 行政事業レビューが挙げる計画・通知等の PDF
+  en: PDFs of plans, notices, and similar documents listed in the Administrative Project Review
+description:
+  ja: |-
+    行政事業レビューのシートが「関係する計画・通知等」に挙げる URL のうち、環境省のサイト（www.env.go.jp）の PDF の一覧です。1 行が 1 つの URL で、2024 年度のシートから収録しています。
 
-  - sha256 はファイルの中身の sha256 です。plans.pages はこの値で PDF を指します。同じ中身の PDF が別の URL で載っていると、sha256 が同じ行が複数あります
-  - 取得できなかった URL（リンク切れ、PDF ではない応答）と、開けない PDF（壊れたもの、パスワードが要るもの）は入っていません
-  - fetched_at が PDF を取得した日時です
-  - PDF の実体はこのデータセットに置いていません。url から環境省のサイトで開けます
+    - sha256 はファイルの中身の sha256 です。plans.pages はこの値で PDF を指します。同じ中身の PDF が別の URL で載っていると、sha256 が同じ行が複数あります
+    - 取得できなかった URL（リンク切れ、PDF ではない応答）と、開けない PDF（壊れたもの、パスワードが要るもの）は入っていません
+    - fetched_at が PDF を取得した日時です
+    - PDF の実体はこのデータセットに置いていません。url から環境省のサイトで開けます
+  en: |-
+    A list of the PDFs on the Ministry of the Environment site (www.env.go.jp) among the URLs that Administrative Project Review sheets list under "related plans, notices, and similar documents". One row is one URL. Data from the fiscal 2024 sheets onward.
+
+    - sha256 is the sha256 of the file contents. plans.pages refers to a PDF by this value. If PDFs with the same contents are listed under different URLs, there are multiple rows with the same sha256
+    - URLs that could not be retrieved (broken links, responses that are not PDFs) and PDFs that cannot be opened (damaged or password-protected) are not included
+    - fetched_at is the date and time the PDF was retrieved
+    - The PDF files themselves are not stored in this dataset. You can open them on the Ministry of the Environment site from url
 primary_key:
   - url
 sources:

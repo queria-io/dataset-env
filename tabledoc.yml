@@ -1,14 +1,25 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: env
-title: 環境省
-description: |-
-  環境省が公表するデータと資料のデータセットです。毎月取り直します。
+title:
+  ja: 環境省
+  en: Ministry of the Environment
+description:
+  ja: |-
+    環境省が公表するデータと資料のデータセットです。毎月取り直します。
 
-  - greenhouse_gas: 温室効果ガス排出量算定・報告・公表制度で事業者が報告した排出量（事業者別は 2006 年度から、事業所別は 2021 年度から）
-  - prtr: PRTR 制度で事業所が届け出た、化学物質ごとの排出量・移動量（2001 年度から）
-  - plans: 行政事業レビューのシートが関係する計画・通知等として挙げる環境省のサイトの PDF の、ページごとの本文
+    - greenhouse_gas: 温室効果ガス排出量算定・報告・公表制度で事業者が報告した排出量（事業者別は 2006 年度から、事業所別は 2021 年度から）
+    - prtr: PRTR 制度で事業所が届け出た、化学物質ごとの排出量・移動量（2001 年度から）
+    - plans: 行政事業レビューのシートが関係する計画・通知等として挙げる環境省のサイトの PDF の、ページごとの本文
 
-  出典：温室効果ガス排出量算定・報告・公表制度（https://eegs.env.go.jp/ghg-santeikohyo-result/）、PRTR インフォメーション広場（https://www.env.go.jp/chemi/prtr/risk0.html）、行政事業レビュー見える化サイト（https://rssystem.go.jp）、環境省ウェブサイト（https://www.env.go.jp/）の各資料を加工して作成
+    出典：温室効果ガス排出量算定・報告・公表制度（https://eegs.env.go.jp/ghg-santeikohyo-result/）、PRTR インフォメーション広場（https://www.env.go.jp/chemi/prtr/risk0.html）、行政事業レビュー見える化サイト（https://rssystem.go.jp）、環境省ウェブサイト（https://www.env.go.jp/）の各資料を加工して作成
+  en: |-
+    Datasets of data and documents published by the Ministry of the Environment of Japan. They are retrieved again every month.
+
+    - greenhouse_gas: Emissions reported by business operators under the Greenhouse Gas Emissions Accounting, Reporting and Disclosure System (by business operator from fiscal 2006, by business establishment from fiscal 2021)
+    - prtr: Releases and transfers of each chemical substance notified by business establishments under the PRTR system (from fiscal 2001)
+    - plans: Page-by-page body text of the PDFs on Ministry of the Environment sites that Administrative Project Review sheets list as related plans, notices, and similar documents
+
+    Source: Created by processing materials from the Greenhouse Gas Emissions Accounting, Reporting and Disclosure System (https://eegs.env.go.jp/ghg-santeikohyo-result/), the PRTR Information Plaza (https://www.env.go.jp/chemi/prtr/risk0.html), the Administrative Project Review visualization site (https://rssystem.go.jp), and the Ministry of the Environment website (https://www.env.go.jp/)
 image: cover.png
 topics:
   - 環境省
@@ -49,8 +60,14 @@ spatial_coverage:
 update_frequency: monthly
 schemas:
   - name: greenhouse_gas
-    title: 温室効果ガス排出量
+    title:
+      ja: 温室効果ガス排出量
+      en: Greenhouse gas emissions
   - name: prtr
-    title: 化学物質の排出量・移動量（PRTR）
+    title:
+      ja: 化学物質の排出量・移動量（PRTR）
+      en: Releases and transfers of chemical substances (PRTR)
   - name: plans
-    title: 計画・通知等
+    title:
+      ja: 計画・通知等
+      en: Plans, notices, and similar documents

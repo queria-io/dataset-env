@@ -1,15 +1,28 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 事業者別の温室効果ガス排出量
-description: |-
-  温室効果ガスを多く排出する事業者（特定排出者）が法律に基づいて国に報告した、年度ごとの排出量です。1 行が 1 つの事業者の 1 つの区分で、2006 年度から収録しています。
+title:
+  ja: 事業者別の温室効果ガス排出量
+  en: Greenhouse gas emissions by business operator
+description:
+  ja: |-
+    温室効果ガスを多く排出する事業者（特定排出者）が法律に基づいて国に報告した、年度ごとの排出量です。1 行が 1 つの事業者の 1 つの区分で、2006 年度から収録しています。
 
-  - 1 つの事業者が複数の区分で報告していると、区分ごとに行があります。特定荷主の排出量は、荷物を運んだ輸送の事業者の排出量と重なるので、国が公表する合計には入っていません。合計するときは emitter_category で絞ってください
-  - 年度をまたいで事業者をつなぐときは emitter_code を使います。法人番号は 2023 年度からほぼ全部の行にあり、それより前はほとんど空です。emitter_code で新しい年度の行と結ぶと、前の年度にも法人番号を付けられます
-  - 2020 年度までは集計結果資料の Excel、2021 年度からは公表制度ウェブサイトの検索結果から取っています。業種・所在地は 2021 年度から、調整後排出量は 2009〜2020 年度にあります
-  - 報告の対象は、エネルギー使用量や排出量が基準を超える事業者だけです。対象の範囲は 2009 年度に事業所単位から事業者単位に変わり、2023 年度には算定方法が変わっています
-  - 2006 年度に、事業者の請求で公表されていない値が 3 件あり、emissions_tco2 が NULL です
-  - 同じ年度・区分・コードの行が 2 つある事業者がまれにあります（2010・2013・2015・2019 年度）。配布元のまま載せています
-  - ガスの種類別の値は greenhouse_gas.company_emissions_by_gas にあります
+    - 1 つの事業者が複数の区分で報告していると、区分ごとに行があります。特定荷主の排出量は、荷物を運んだ輸送の事業者の排出量と重なるので、国が公表する合計には入っていません。合計するときは emitter_category で絞ってください
+    - 年度をまたいで事業者をつなぐときは emitter_code を使います。法人番号は 2023 年度からほぼ全部の行にあり、それより前はほとんど空です。emitter_code で新しい年度の行と結ぶと、前の年度にも法人番号を付けられます
+    - 2020 年度までは集計結果資料の Excel、2021 年度からは公表制度ウェブサイトの検索結果から取っています。業種・所在地は 2021 年度から、調整後排出量は 2009〜2020 年度にあります
+    - 報告の対象は、エネルギー使用量や排出量が基準を超える事業者だけです。対象の範囲は 2009 年度に事業所単位から事業者単位に変わり、2023 年度には算定方法が変わっています
+    - 2006 年度に、事業者の請求で公表されていない値が 3 件あり、emissions_tco2 が NULL です
+    - 同じ年度・区分・コードの行が 2 つある事業者がまれにあります（2010・2013・2015・2019 年度）。配布元のまま載せています
+    - ガスの種類別の値は greenhouse_gas.company_emissions_by_gas にあります
+  en: |-
+    Emissions for each fiscal year that business operators emitting large amounts of greenhouse gases (specified emitters) reported to the national government as required by law. One row is one category of one business operator. Data from fiscal 2006 onward.
+
+    - A business operator that reports in more than one category has one row for each category. Emissions of specified consignors overlap with those of the transport operators that carried their freight, so they are not included in the total published by the national government. Filter by emitter_category when you sum
+    - Use emitter_code to link business operators across fiscal years. The corporate number is present in almost all rows from fiscal 2023, and is mostly empty before that. If you join to rows of newer fiscal years by emitter_code, you can also attach the corporate number to earlier fiscal years
+    - Data up to fiscal 2020 is taken from the Excel files of the aggregated results, and data from fiscal 2021 from the search results of the disclosure system website. Industry and location are available from fiscal 2021, and adjusted emissions for fiscal 2009 to 2020
+    - Only business operators whose energy use or emissions exceed the thresholds are required to report. The scope changed from a business establishment basis to a business operator basis in fiscal 2009, and the calculation method changed in fiscal 2023
+    - In fiscal 2006, three values were not published at the request of the business operator, and emissions_tco2 is NULL for them
+    - In rare cases a business operator has two rows with the same fiscal year, category, and code (fiscal 2010, 2013, 2015, and 2019). They are carried as distributed by the source
+    - Values by type of gas are in greenhouse_gas.company_emissions_by_gas
 sources:
   - ghg-reporting-search
   - ghg-reporting-results
