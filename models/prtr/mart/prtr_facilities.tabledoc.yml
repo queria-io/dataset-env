@@ -25,71 +25,149 @@ sources:
   - prtr
 columns:
   - name: report_number
-    title: 整理番号
-    description: 届出ごとに付く番号。年度ごとに付け直されるので、同じ事業所でも年度で変わる
+    title:
+      ja: 整理番号
+      en: Reference number
+    description:
+      ja: 届出ごとに付く番号。年度ごとに付け直されるので、同じ事業所でも年度で変わる
+      en: Number assigned to each notification. It is reassigned every fiscal year, so it changes by fiscal year even for the same business establishment
   - name: fiscal_year
-    title: 年度
-    description: 排出・移動した年度
+    title:
+      ja: 年度
+      en: Fiscal year
+    description:
+      ja: 排出・移動した年度
+      en: Fiscal year of the releases and transfers
   - name: legal_entity_number
-    title: 法人番号
-    description: 事業者の法人番号。2023 年度から
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 事業者の法人番号。2023 年度から
+      en: Corporate number of the business operator. From fiscal year 2023
     entity: legal_entity
   - name: company_name
-    title: 事業者名
+    title:
+      ja: 事業者名
+      en: Operator name
   - name: previous_company_name
-    title: 前回の届出の事業者名
-    description: 前回の届出から変わったときだけ
+    title:
+      ja: 前回の届出の事業者名
+      en: Business operator name in the previous notification
+    description:
+      ja: 前回の届出から変わったときだけ
+      en: Only when changed from the previous notification
   - name: facility_name
-    title: 事業所名
+    title:
+      ja: 事業所名
+      en: Establishment name
   - name: previous_facility_name
-    title: 前回の届出の事業所名
-    description: 前回の届出から変わったときだけ
+    title:
+      ja: 前回の届出の事業所名
+      en: Facility name in the previous notification
+    description:
+      ja: 前回の届出から変わったときだけ
+      en: Only when changed from the previous notification
   - name: postal_code
-    title: 郵便番号
-    description: 事業所の郵便番号（7 桁、ハイフンなし）
+    title:
+      ja: 郵便番号
+      en: Postal code
+    description:
+      ja: 事業所の郵便番号（7 桁、ハイフンなし）
+      en: Postal code of the business establishment (7 digits, no hyphen)
     entity: postal_code
   - name: prefecture
-    title: 都道府県
-    description: 事業所の所在地
+    title:
+      ja: 都道府県
+      en: Prefecture
+    description:
+      ja: 事業所の所在地
+      en: Location of the business establishment
   - name: city_and_county
-    title: 市区町村
-    description: 事業所の所在地。郡名と政令市の区名を含む
+    title:
+      ja: 市区町村
+      en: Municipality
+    description:
+      ja: 事業所の所在地。郡名と政令市の区名を含む
+      en: Location of the business establishment. Includes the county (郡) name and the ward name of ordinance-designated cities
   - name: street_address
-    title: 町域と番地
-    description: 事業所の所在地
+    title:
+      ja: 町域と番地
+      en: Town area and street number
+    description:
+      ja: 事業所の所在地
+      en: Location of the business establishment
   - name: industry_code
-    title: 業種コード
-    description: 主たる事業の業種のコード（4 桁）。PRTR 制度の業種分類
+    title:
+      ja: 業種コード
+      en: Industry code
+    description:
+      ja: 主たる事業の業種のコード（4 桁）。PRTR 制度の業種分類
+      en: Industry code of the main business (4 digits). Industry classification of the PRTR system
     dimension: categorical
   - name: industry
-    title: 業種
-    description: 主たる事業の業種名
+    title:
+      ja: 業種
+      en: Industry
+    description:
+      ja: 主たる事業の業種名
+      en: Industry name of the main business
     dimension: categorical
   - name: employee_count
-    title: 従業員数
-    description: 事業所で常時使用する従業員の数
+    title:
+      ja: 従業員数
+      en: Number of employees
+    description:
+      ja: 事業所で常時使用する従業員の数
+      en: Number of employees regularly employed at the business establishment
   - name: substance_count
-    title: 届出物質数
-    description: 届出をした物質の数。prtr.releases_and_transfers の行の数と同じ
+    title:
+      ja: 届出物質数
+      en: Number of notified substances
+    description:
+      ja: 届出をした物質の数。prtr.releases_and_transfers の行の数と同じ
+      en: Number of substances notified. Same as the number of rows in prtr.releases_and_transfers
   - name: reporter_name
-    title: 届出者の名称
+    title:
+      ja: 届出者の名称
+      en: Notifier name
   - name: reporter_postal_code
-    title: 届出者の郵便番号
+    title:
+      ja: 届出者の郵便番号
+      en: Notifier postal code
     entity: postal_code
   - name: reporter_prefecture
-    title: 届出者の都道府県
+    title:
+      ja: 届出者の都道府県
+      en: Notifier prefecture
   - name: reporter_city_and_county
-    title: 届出者の市区町村
+    title:
+      ja: 届出者の市区町村
+      en: Notifier municipality
   - name: reporter_street_address
-    title: 届出者の町域と番地
+    title:
+      ja: 届出者の町域と番地
+      en: Notifier town area and street number
   - name: competent_minister
-    title: 届出先の大臣
-    description: 事業を所管する大臣
+    title:
+      ja: 届出先の大臣
+      en: Minister receiving the notification
+    description:
+      ja: 事業を所管する大臣
+      en: Minister with jurisdiction over the business
     dimension: categorical
   - name: submitted_to
-    title: 提出先
-    description: 届出を受け付けた都道府県知事など
+    title:
+      ja: 提出先
+      en: Submitted to
+    description:
+      ja: 届出を受け付けた都道府県知事など
+      en: Prefectural governor or other authority that received the notification
     dimension: categorical
   - name: source_url
-    title: 出典の URL
-    description: この行を取り出したファイルの URL
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: URL of the file from which this row was extracted

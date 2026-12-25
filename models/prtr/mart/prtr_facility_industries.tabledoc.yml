@@ -17,21 +17,41 @@ sources:
   - prtr
 columns:
   - name: report_number
-    title: 整理番号
-    description: 届出ごとに付く番号。年度ごとに付け直されるので、同じ事業所でも年度で変わる
+    title:
+      ja: 整理番号
+      en: Reference number
+    description:
+      ja: 届出ごとに付く番号。年度ごとに付け直されるので、同じ事業所でも年度で変わる
+      en: Number assigned to each notification. It is reassigned every fiscal year, so it changes by fiscal year even for the same business establishment
   - name: fiscal_year
-    title: 年度
+    title:
+      ja: 年度
+      en: Fiscal year
   - name: industry_code
-    title: 業種コード
-    description: PRTR 制度の業種分類のコード（4 桁）
+    title:
+      ja: 業種コード
+      en: Industry code
+    description:
+      ja: PRTR 制度の業種分類のコード（4 桁）
+      en: Industry classification code of the PRTR system (4 digits)
     dimension: categorical
   - name: industry
-    title: 業種
+    title:
+      ja: 業種
+      en: Industry
     dimension: categorical
   - name: is_main
-    title: 主たる業種か
-    description: 主たる事業の業種なら true
+    title:
+      ja: 主たる業種か
+      en: Whether main industry
+    description:
+      ja: 主たる事業の業種なら true
+      en: true for the industry of the main business
     dimension: categorical
   - name: source_url
-    title: 出典の URL
-    description: この行を取り出したファイルの URL
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: URL of the file from which this row was extracted

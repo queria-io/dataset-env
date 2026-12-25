@@ -24,59 +24,131 @@ sources:
   - prtr
 columns:
   - name: report_number
-    title: 整理番号
-    description: 届出ごとに付く番号。年度ごとに付け直されるので、同じ事業所でも年度で変わる
+    title:
+      ja: 整理番号
+      en: Reference number
+    description:
+      ja: 届出ごとに付く番号。年度ごとに付け直されるので、同じ事業所でも年度で変わる
+      en: Number assigned to each notification. It is reassigned every fiscal year, so it changes by fiscal year even for the same business establishment
   - name: fiscal_year
-    title: 年度
-    description: 排出・移動した年度
+    title:
+      ja: 年度
+      en: Fiscal year
+    description:
+      ja: 排出・移動した年度
+      en: Fiscal year of the releases and transfers
   - name: sheet_number
-    title: 別紙番号
-    description: 届出の中での物質の順番
+    title:
+      ja: 別紙番号
+      en: Attached sheet number
+    description:
+      ja: 届出の中での物質の順番
+      en: Order of the substance within the notification
   - name: substance_number
-    title: 物質の管理番号
-    description: 第一種指定化学物質の管理番号。2009 年度までと 2010 年度からで体系が違う
+    title:
+      ja: 物質の管理番号
+      en: Substance control number
+    description:
+      ja: 第一種指定化学物質の管理番号。2009 年度までと 2010 年度からで体系が違う
+      en: Control number of the Class I Designated Chemical Substance. The numbering scheme differs between up to fiscal year 2009 and from fiscal year 2010
     dimension: categorical
   - name: substance_name
-    title: 物質名
-    description: 第一種指定化学物質の名称
+    title:
+      ja: 物質名
+      en: Substance name
+    description:
+      ja: 第一種指定化学物質の名称
+      en: Name of the Class I Designated Chemical Substance
     dimension: categorical
   - name: unit
-    title: 単位
-    description: kg か mg-TEQ。mg-TEQ はダイオキシン類
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: kg か mg-TEQ。mg-TEQ はダイオキシン類
+      en: kg or mg-TEQ. mg-TEQ is for dioxins
     dimension: categorical
   - name: release_to_air
-    title: 大気への排出量
-    description: 単位は unit の値
+    title:
+      ja: 大気への排出量
+      en: Releases to air
+    description:
+      ja: 単位は unit の値
+      en: The unit is the value of unit
   - name: release_to_water
-    title: 公共用水域への排出量
-    description: 河川・湖沼・海などへの排出。単位は unit の値
+    title:
+      ja: 公共用水域への排出量
+      en: Releases to public water bodies
+    description:
+      ja: 河川・湖沼・海などへの排出。単位は unit の値
+      en: Releases to rivers, lakes, the sea and the like. The unit is the value of unit
   - name: release_to_soil
-    title: 土壌への排出量
-    description: 事業所の中の土壌への排出（埋立処分を除く）。単位は unit の値
+    title:
+      ja: 土壌への排出量
+      en: Releases to soil
+    description:
+      ja: 事業所の中の土壌への排出（埋立処分を除く）。単位は unit の値
+      en: Releases to soil within the business establishment (excluding landfill disposal). The unit is the value of unit
   - name: release_to_landfill
-    title: 埋立処分の量
-    description: 事業所の中での埋立処分。単位は unit の値
+    title:
+      ja: 埋立処分の量
+      en: Landfill disposal amount
+    description:
+      ja: 事業所の中での埋立処分。単位は unit の値
+      en: Landfill disposal within the business establishment. The unit is the value of unit
   - name: transfer_to_sewerage
-    title: 下水道への移動量
-    description: 単位は unit の値
+    title:
+      ja: 下水道への移動量
+      en: Transfers to sewerage
+    description:
+      ja: 単位は unit の値
+      en: The unit is the value of unit
   - name: transfer_off_site
-    title: 事業所の外への移動量
-    description: 廃棄物として事業所の外へ運び出した量。単位は unit の値
+    title:
+      ja: 事業所の外への移動量
+      en: Off-site transfers
+    description:
+      ja: 廃棄物として事業所の外へ運び出した量。単位は unit の値
+      en: Amount carried out of the business establishment as waste. The unit is the value of unit
   - name: receiving_water
-    title: 排出先の水域
-    description: 排出先の河川・湖沼・海域などの名称
+    title:
+      ja: 排出先の水域
+      en: Receiving water body
+    description:
+      ja: 排出先の河川・湖沼・海域などの名称
+      en: Name of the receiving river, lake, sea area or the like
   - name: landfill_types
-    title: 埋立処分を行う場所の種類
-    description: 安定型・管理型・遮断型のうち該当するもの
+    title:
+      ja: 埋立処分を行う場所の種類
+      en: Type of landfill disposal site
+    description:
+      ja: 安定型・管理型・遮断型のうち該当するもの
+      en: The applicable ones among 安定型 (stable type), 管理型 (controlled type) and 遮断型 (isolated type)
   - name: sewage_treatment_plant
-    title: 移動先の下水道終末処理施設
-    description: 施設の名称。2010 年度から
+    title:
+      ja: 移動先の下水道終末処理施設
+      en: Receiving sewage treatment plant
+    description:
+      ja: 施設の名称。2010 年度から
+      en: Name of the facility. From fiscal year 2010
   - name: waste_treatment_methods
-    title: 廃棄物の処理方法
-    description: 物質を含む廃棄物の処理方法のうち該当するもの。2009 年度までは NULL
+    title:
+      ja: 廃棄物の処理方法
+      en: Waste treatment methods
+    description:
+      ja: 物質を含む廃棄物の処理方法のうち該当するもの。2009 年度までは NULL
+      en: The applicable ones among the treatment methods for waste containing the substance. NULL up to fiscal year 2009
   - name: waste_types
-    title: 廃棄物の種類
-    description: 物質を含む廃棄物の種類のうち該当するもの。2009 年度までは NULL
+    title:
+      ja: 廃棄物の種類
+      en: Waste types
+    description:
+      ja: 物質を含む廃棄物の種類のうち該当するもの。2009 年度までは NULL
+      en: The applicable ones among the types of waste containing the substance. NULL up to fiscal year 2009
   - name: source_url
-    title: 出典の URL
-    description: この行を取り出したファイルの URL
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: URL of the file from which this row was extracted
