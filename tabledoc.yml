@@ -59,6 +59,10 @@ spatial_coverage:
   - JP
 update_frequency: monthly
 schemas:
+  - name: white_papers
+    title:
+      ja: 白書
+      en: White papers
   - name: greenhouse_gas
     title:
       ja: 温室効果ガス排出量

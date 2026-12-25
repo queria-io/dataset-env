@@ -26,3 +26,4 @@ jobs:
         env:
           FDL_WORKING: ${{ github.workspace }}/target/ci.sqlite
           FDL_DATA_PATH: ${{ github.workspace }}/target/ci/
+          WHITE_PAPERS_MAX_MINUTES: "2"
