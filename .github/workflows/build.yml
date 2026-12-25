@@ -19,5 +19,10 @@ jobs:
       - run: git clone --depth=1 https://github.com/queria-io/dataset-shared.git shared
       - uses: astral-sh/setup-uv@v7
       - run: uv sync
-      - run: uv run python -c "from pipelines import plans; plans.download_plans(); plans.build_plans_parquet()"
-      - run: uv run dbt build --profiles-dir ci
+      - run: uv run python -m pytest -q tests
+      - run: mkdir -p target/ci
+      # 公開中のカタログの代わりに、空の作業用カタログへビルドする
+      - run: uv run python main.py
+        env:
+          FDL_WORKING: ${{ github.workspace }}/target/ci.sqlite
+          FDL_DATA_PATH: ${{ github.workspace }}/target/ci/

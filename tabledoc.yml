@@ -2,12 +2,21 @@ $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: env
 title: 環境省
 description: |-
-  環境省のウェブサイト（www.env.go.jp）が公開する資料のデータセットです。行政事業レビューのシートが関係する計画・通知等として挙げる環境省のサイトの PDF を、ページごとの本文で持ちます（plans）。毎月、シートの URL を取り直します。
+  環境省が公表するデータと資料のデータセットです。毎月取り直します。
 
-  出典：行政事業レビュー見える化サイト（https://rssystem.go.jp）、環境省ウェブサイト（https://www.env.go.jp/）の各資料を加工して作成
+  - greenhouse_gas: 温室効果ガス排出量算定・報告・公表制度で事業者が報告した排出量（事業者別は 2006 年度から、事業所別は 2021 年度から）
+  - prtr: PRTR 制度で事業所が届け出た、化学物質ごとの排出量・移動量（2001 年度から）
+  - plans: 行政事業レビューのシートが関係する計画・通知等として挙げる環境省のサイトの PDF の、ページごとの本文
+
+  出典：温室効果ガス排出量算定・報告・公表制度（https://eegs.env.go.jp/ghg-santeikohyo-result/）、PRTR インフォメーション広場（https://www.env.go.jp/chemi/prtr/risk0.html）、行政事業レビュー見える化サイト（https://rssystem.go.jp）、環境省ウェブサイト（https://www.env.go.jp/）の各資料を加工して作成
 image: cover.png
 topics:
   - 環境省
+  - 温室効果ガス
+  - 排出量
+  - CO2
+  - 化学物質
+  - PRTR
   - 行政事業レビュー
   - 計画・通知等
 language: ja
@@ -20,6 +29,15 @@ sources:
   - id: env
     title: 環境省ウェブサイト
     url: https://www.env.go.jp/
+  - id: ghg-reporting-search
+    title: 温室効果ガス排出量算定・報告・公表制度 公表制度ウェブサイト
+    url: https://eegs.env.go.jp/ghg-santeikohyo-result/search
+  - id: ghg-reporting-results
+    title: 温室効果ガス排出量算定・報告・公表制度 集計結果
+    url: https://policies.env.go.jp/earth/ghg-santeikohyo/result.html
+  - id: prtr
+    title: PRTR 個別事業所のデータ
+    url: https://www.env.go.jp/chemi/prtr/kaiji/index.html
 contributors:
   - id: env
     title: 環境省
@@ -30,5 +48,9 @@ spatial_coverage:
   - JP
 update_frequency: monthly
 schemas:
+  - name: greenhouse_gas
+    title: 温室効果ガス排出量
+  - name: prtr
+    title: 化学物質の排出量・移動量（PRTR）
   - name: plans
     title: 計画・通知等

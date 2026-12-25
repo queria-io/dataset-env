@@ -1,0 +1,29 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: PRTR の事業所の業種
+description: |-
+  届出をした事業所で行われる事業の業種です。1 行が 1 つの届出の 1 つの業種で、主たる業種と、ほかの業種の両方が入っています。2001 年度から収録しています。
+
+  - 業種で事業所を探すときに使います。prtr.facilities の industry は主たる業種だけです
+  - 事業所を 1 回だけ数えるときは is_main で絞ってください
+sources:
+  - prtr
+columns:
+  - name: report_number
+    title: 整理番号
+    description: 届出ごとに付く番号。年度ごとに付け直されるので、同じ事業所でも年度で変わる
+  - name: fiscal_year
+    title: 年度
+  - name: industry_code
+    title: 業種コード
+    description: PRTR 制度の業種分類のコード（4 桁）
+    dimension: categorical
+  - name: industry
+    title: 業種
+    dimension: categorical
+  - name: is_main
+    title: 主たる業種か
+    description: 主たる事業の業種なら true
+    dimension: categorical
+  - name: source_url
+    title: 出典の URL
+    description: この行を取り出したファイルの URL

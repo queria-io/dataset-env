@@ -1,0 +1,33 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 事業者別・ガスの種類別の温室効果ガス排出量
+description: |-
+  特定排出者が報告した排出量を、温室効果ガスの種類ごとに分けたテーブルです。1 行が 1 つの事業者の 1 つの区分・1 つのガスで、2006〜2020 年度を収録しています。
+
+  - 事業者ごとに合計すると、greenhouse_gas.company_emissions の emissions_tco2 になります
+  - 報告の無いガスの行はありません。事業者の請求で公表されていない値（2006 年度など）の行もありません
+  - 輸送の事業者と特定荷主は、エネルギー起源 CO2 だけです
+  - 2021 年度からは、ガスの種類別の値がまとまったファイルで公表されていないので入っていません
+sources:
+  - ghg-reporting-results
+columns:
+  - name: fiscal_year
+    title: 年度
+    description: 排出した年度
+  - name: emitter_category
+    title: 特定排出者の区分
+    dimension: categorical
+  - name: emitter_code
+    title: 特定排出者コード
+    description: 制度が事業者に付ける 9 桁のコード。先頭の 0 を含む
+  - name: company_name
+    title: 事業者名
+  - name: gas
+    title: 温室効果ガスの種類
+    description: エネルギー起源CO2・非エネルギー起源CO2・非エネルギー起源CO2（廃棄物の原燃料使用）・CH4・N2O・HFC・PFC・SF6・NF3 のどれか。NF3 は 2015 年度から
+    dimension: categorical
+  - name: emissions_tco2
+    title: 温室効果ガス算定排出量（tCO2）
+    description: 二酸化炭素に換算したトン
+  - name: source_url
+    title: 出典の URL
+    description: この行を取り出したファイルの URL

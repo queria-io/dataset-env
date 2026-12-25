@@ -5,7 +5,7 @@ version: "1.0.0"
 profile: "env_dataset"
 
 model-paths: ["models"]
-macro-paths: ["shared/macros"]
+macro-paths: ["macros", "shared/macros"]
 
 clean-targets:
   - "target"
@@ -18,6 +18,20 @@ models:
     plans:
       raw:
         +materialized: table
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    greenhouse_gas:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    prtr:
+      raw:
+        +materialized: ephemeral
       stg:
         +materialized: ephemeral
       mart:

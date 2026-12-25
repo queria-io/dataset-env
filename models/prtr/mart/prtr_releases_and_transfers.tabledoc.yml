@@ -1,0 +1,72 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: PRTR の物質別の排出量・移動量
+description: |-
+  事業所が届け出た、化学物質ごとの環境への排出量と、下水道や廃棄物としての移動量です。1 行が 1 つの届出の 1 つの物質で、2001 年度から収録しています。
+
+  - 単位はダイオキシン類が mg-TEQ、ほかの物質が kg です。合計するときは unit で絞ってください
+  - 事業所の名前と所在地は prtr.facilities にあり、report_number で結べます
+  - 対象の物質は 2010 年度と 2023 年度に見直されています。2009 年度までの管理番号は 2010 年度からと別の体系で、同じ番号が別の物質を指します。年度をまたいで比べるときは物質の名前も確かめてください
+  - 国が推計する、届出の対象にならない事業所・家庭・自動車などからの排出量は入っていません
+primary_key:
+  - report_number
+  - substance_number
+sources:
+  - prtr
+columns:
+  - name: report_number
+    title: 整理番号
+    description: 届出ごとに付く番号。年度ごとに付け直されるので、同じ事業所でも年度で変わる
+  - name: fiscal_year
+    title: 年度
+    description: 排出・移動した年度
+  - name: sheet_number
+    title: 別紙番号
+    description: 届出の中での物質の順番
+  - name: substance_number
+    title: 物質の管理番号
+    description: 第一種指定化学物質の管理番号。2009 年度までと 2010 年度からで体系が違う
+    dimension: categorical
+  - name: substance_name
+    title: 物質名
+    description: 第一種指定化学物質の名称
+    dimension: categorical
+  - name: unit
+    title: 単位
+    description: kg か mg-TEQ。mg-TEQ はダイオキシン類
+    dimension: categorical
+  - name: release_to_air
+    title: 大気への排出量
+    description: 単位は unit の値
+  - name: release_to_water
+    title: 公共用水域への排出量
+    description: 河川・湖沼・海などへの排出。単位は unit の値
+  - name: release_to_soil
+    title: 土壌への排出量
+    description: 事業所の中の土壌への排出（埋立処分を除く）。単位は unit の値
+  - name: release_to_landfill
+    title: 埋立処分の量
+    description: 事業所の中での埋立処分。単位は unit の値
+  - name: transfer_to_sewerage
+    title: 下水道への移動量
+    description: 単位は unit の値
+  - name: transfer_off_site
+    title: 事業所の外への移動量
+    description: 廃棄物として事業所の外へ運び出した量。単位は unit の値
+  - name: receiving_water
+    title: 排出先の水域
+    description: 排出先の河川・湖沼・海域などの名称
+  - name: landfill_types
+    title: 埋立処分を行う場所の種類
+    description: 安定型・管理型・遮断型のうち該当するもの
+  - name: sewage_treatment_plant
+    title: 移動先の下水道終末処理施設
+    description: 施設の名称。2010 年度から
+  - name: waste_treatment_methods
+    title: 廃棄物の処理方法
+    description: 物質を含む廃棄物の処理方法のうち該当するもの。2009 年度までは NULL
+  - name: waste_types
+    title: 廃棄物の種類
+    description: 物質を含む廃棄物の種類のうち該当するもの。2009 年度までは NULL
+  - name: source_url
+    title: 出典の URL
+    description: この行を取り出したファイルの URL
