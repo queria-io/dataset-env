@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: source
+    database: env
+    schema: _source
+    tables:
+      - name: greenhouse_gas_search_results
+      - name: greenhouse_gas_workbooks
+      - name: prtr_facilities
+      - name: prtr_releases
+      - name: prtr_other_industries

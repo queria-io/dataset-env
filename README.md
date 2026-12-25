@@ -1,6 +1,44 @@
 # 環境省
 
-環境省のウェブサイト（www.env.go.jp）が公開する資料を収録した Queria のデータセット（`queria/env`）です。
+環境省が公表するデータと資料を収録した Queria のデータセット（`queria/env`）です。
+
+## 温室効果ガス排出量（greenhouse_gas）
+
+[温室効果ガス排出量算定・報告・公表制度](https://policies.env.go.jp/earth/ghg-santeikohyo/)で、排出量の多い事業者が国に報告した値です。
+
+| テーブル | 内容 |
+| --- | --- |
+| `greenhouse_gas.company_emissions` | 事業者別の排出量（2006 年度から） |
+| `greenhouse_gas.company_emissions_by_gas` | 事業者別・ガスの種類別の排出量（2006〜2020 年度） |
+| `greenhouse_gas.facility_emissions` | 事業所別の排出量（2021 年度から） |
+
+- 1 つの事業者が複数の区分（特定事業所排出者・特定荷主など）で報告していると、区分ごとに行があります。合計するときは `emitter_category` で絞ってください
+- 法人番号は 2023 年度からほぼ全部の行にあります。前の年度には `emitter_code` で結んで付けられます
+
+## 化学物質の排出量・移動量（prtr）
+
+[PRTR 制度](https://www.env.go.jp/chemi/prtr/risk0.html)で事業所が届け出た値です（2001 年度から）。
+
+| テーブル | 内容 |
+| --- | --- |
+| `prtr.facilities` | 届出をした事業所。名前・所在地・業種・従業員数 |
+| `prtr.releases_and_transfers` | 物質ごとの排出量（大気・水域・土壌・埋立）と移動量（下水道・事業所の外） |
+| `prtr.facility_industries` | 事業所の業種。主たる業種と、ほかの業種 |
+
+- 3 つのテーブルは `report_number` で結べます。番号は年度ごとに変わります
+- 単位はダイオキシン類が mg-TEQ、ほかの物質が kg です
+- 届出者の代表者の氏名は収録していません
+
+```sql
+-- 2024 年度に大気への排出量が多い事業所
+SELECT f.company_name, f.facility_name, f.prefecture, sum(r.release_to_air) AS kg
+FROM env.prtr.releases_and_transfers AS r
+JOIN env.prtr.facilities AS f USING (report_number)
+WHERE r.fiscal_year = 2024 AND r.unit = 'kg'
+GROUP BY ALL
+ORDER BY kg DESC
+LIMIT 10
+```
 
 ## 計画・通知等（plans）
 
@@ -20,7 +58,7 @@
 ## 出典と利用条件
 
 - 行政事業レビュー見える化サイト（https://rssystem.go.jp）のレビューシートの URL を使っています
-- 各資料は環境省のウェブサイト（https://www.env.go.jp/）のコンテンツで、ウェブサイトの利用規約（政府標準利用規約）に従います。使うときは出典と加工したことを書いてください
+- 各データと資料は環境省のウェブサイト（https://www.env.go.jp/）のコンテンツで、[公共データ利用規約（第 1.0 版）](https://www.env.go.jp/mail.html)に従います。使うときは出典と加工したことを書いてください
 - 図表には環境省以外の著作物が含まれることがあります。このデータセットは本文の文字だけを持ち、PDF の原本は保存していません
 
 ## ビルド
