@@ -25,35 +25,75 @@ sources:
   - ghg-reporting-search
 columns:
   - name: fiscal_year
-    title: 年度
-    description: 排出した年度
+    title:
+      ja: 年度
+      en: Fiscal year
+    description:
+      ja: 排出した年度
+      en: Fiscal year of the emissions
   - name: emitter_code
-    title: 特定排出者コード
-    description: 制度が事業者に付ける 9 桁のコード。先頭の 0 を含む
+    title:
+      ja: 特定排出者コード
+      en: Specified emitter code
+    description:
+      ja: 制度が事業者に付ける 9 桁のコード。先頭の 0 を含む
+      en: 9-digit code that the system assigns to the business operator. Includes leading 0
   - name: legal_entity_number
-    title: 法人番号
-    description: 事業者の法人番号。配布元に無いときは NULL
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 事業者の法人番号。配布元に無いときは NULL
+      en: Corporate number of the business operator. NULL when missing from the distribution source
     entity: legal_entity
   - name: company_name
-    title: 事業者名
+    title:
+      ja: 事業者名
+      en: Operator name
   - name: facility_name
-    title: 事業所名
+    title:
+      ja: 事業所名
+      en: Establishment name
   - name: industry
-    title: 業種
-    description: 主たる事業の業種名（日本標準産業分類の中分類の名称）
+    title:
+      ja: 業種
+      en: Industry
+    description:
+      ja: 主たる事業の業種名（日本標準産業分類の中分類の名称）
+      en: Industry name of the main business (name of the Japan Standard Industrial Classification major group)
     dimension: categorical
   - name: prefecture
-    title: 都道府県
-    description: 事業所の所在地
+    title:
+      ja: 都道府県
+      en: Prefecture
+    description:
+      ja: 事業所の所在地
+      en: Location of the business establishment
   - name: city_and_county
-    title: 市区町村
-    description: 事業所の所在地
+    title:
+      ja: 市区町村
+      en: Municipality
+    description:
+      ja: 事業所の所在地
+      en: Location of the business establishment
   - name: emissions_tco2
-    title: 温室効果ガス算定排出量（tCO2）
-    description: 二酸化炭素に換算したトン。全部のガスの合計で、発電所・熱供給施設の排出量は電気や熱を使った側に配分した後の値
+    title:
+      ja: 温室効果ガス算定排出量（tCO2）
+      en: Calculated greenhouse gas emissions (tCO2)
+    description:
+      ja: 二酸化炭素に換算したトン。全部のガスの合計で、発電所・熱供給施設の排出量は電気や熱を使った側に配分した後の値
+      en: Metric tons of carbon dioxide equivalent. Total of all gases, with emissions of power plants and heat supply facilities as values after allocation to the users of the electricity and heat
   - name: url
-    title: 事業所のページ
-    description: 公表制度ウェブサイトの事業所のページ
+    title:
+      ja: 事業所のページ
+      en: Facility page
+    description:
+      ja: 公表制度ウェブサイトの事業所のページ
+      en: Page of the business establishment on the disclosure system website
   - name: source_url
-    title: 出典の URL
-    description: この行を取り出したファイルの URL
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: URL of the file from which this row was extracted

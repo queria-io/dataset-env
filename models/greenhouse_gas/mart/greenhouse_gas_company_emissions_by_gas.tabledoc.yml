@@ -21,23 +21,47 @@ sources:
   - ghg-reporting-results
 columns:
   - name: fiscal_year
-    title: 年度
-    description: 排出した年度
+    title:
+      ja: 年度
+      en: Fiscal year
+    description:
+      ja: 排出した年度
+      en: Fiscal year of the emissions
   - name: emitter_category
-    title: 特定排出者の区分
+    title:
+      ja: 特定排出者の区分
+      en: Specified emitter category
     dimension: categorical
   - name: emitter_code
-    title: 特定排出者コード
-    description: 制度が事業者に付ける 9 桁のコード。先頭の 0 を含む
+    title:
+      ja: 特定排出者コード
+      en: Specified emitter code
+    description:
+      ja: 制度が事業者に付ける 9 桁のコード。先頭の 0 を含む
+      en: 9-digit code that the system assigns to the business operator. Includes leading 0
   - name: company_name
-    title: 事業者名
+    title:
+      ja: 事業者名
+      en: Operator name
   - name: gas
-    title: 温室効果ガスの種類
-    description: エネルギー起源CO2・非エネルギー起源CO2・非エネルギー起源CO2（廃棄物の原燃料使用）・CH4・N2O・HFC・PFC・SF6・NF3 のどれか。NF3 は 2015 年度から
+    title:
+      ja: 温室効果ガスの種類
+      en: Greenhouse gas type
+    description:
+      ja: エネルギー起源CO2・非エネルギー起源CO2・非エネルギー起源CO2（廃棄物の原燃料使用）・CH4・N2O・HFC・PFC・SF6・NF3 のどれか。NF3 は 2015 年度から
+      en: One of エネルギー起源CO2 (energy-related CO2), 非エネルギー起源CO2 (non-energy-related CO2), 非エネルギー起源CO2（廃棄物の原燃料使用） (non-energy-related CO2 from the use of waste as raw material or fuel), CH4, N2O, HFC, PFC, SF6 or NF3. NF3 is from fiscal year 2015
     dimension: categorical
   - name: emissions_tco2
-    title: 温室効果ガス算定排出量（tCO2）
-    description: 二酸化炭素に換算したトン
+    title:
+      ja: 温室効果ガス算定排出量（tCO2）
+      en: Calculated greenhouse gas emissions (tCO2)
+    description:
+      ja: 二酸化炭素に換算したトン
+      en: Metric tons of carbon dioxide equivalent
   - name: source_url
-    title: 出典の URL
-    description: この行を取り出したファイルの URL
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: URL of the file from which this row was extracted
