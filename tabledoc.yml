@@ -15,11 +15,11 @@ description:
   en: |-
     Datasets of data and documents published by the Ministry of the Environment of Japan. They are retrieved again every month.
 
-    - greenhouse_gas: Emissions reported by business operators under the Greenhouse Gas Emissions Accounting, Reporting and Disclosure System (by business operator from fiscal 2006, by business establishment from fiscal 2021)
+    - greenhouse_gas: Emissions reported by business operators under the Mandatory Greenhouse Gas Accounting and Reporting System (by business operator from fiscal 2006, by business establishment from fiscal 2021)
     - prtr: Releases and transfers of each chemical substance notified by business establishments under the PRTR system (from fiscal 2001)
     - plans: Page-by-page body text of the PDFs on Ministry of the Environment sites that Administrative Project Review sheets list as related plans, notices, and similar documents
 
-    Source: Created by processing materials from the Greenhouse Gas Emissions Accounting, Reporting and Disclosure System (https://eegs.env.go.jp/ghg-santeikohyo-result/), the PRTR Information Plaza (https://www.env.go.jp/chemi/prtr/risk0.html), the Administrative Project Review visualization site (https://rssystem.go.jp), and the Ministry of the Environment website (https://www.env.go.jp/)
+    Source: Created by processing materials from the Mandatory Greenhouse Gas Accounting and Reporting System (https://eegs.env.go.jp/ghg-santeikohyo-result/), the PRTR Information Plaza (https://www.env.go.jp/chemi/prtr/risk0.html), the Administrative Project Review visualization site (https://rssystem.go.jp), and the Ministry of the Environment website (https://www.env.go.jp/)
 image: cover.png
 topics:
   - 環境省
