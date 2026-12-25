@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: PRTR の物質別の排出量・移動量
-description: |-
-  事業所が届け出た、化学物質ごとの環境への排出量と、下水道や廃棄物としての移動量です。1 行が 1 つの届出の 1 つの物質で、2001 年度から収録しています。
+title:
+  ja: PRTR の物質別の排出量・移動量
+  en: PRTR releases and transfers by substance
+description:
+  ja: |-
+    事業所が届け出た、化学物質ごとの環境への排出量と、下水道や廃棄物としての移動量です。1 行が 1 つの届出の 1 つの物質で、2001 年度から収録しています。
 
-  - 単位はダイオキシン類が mg-TEQ、ほかの物質が kg です。合計するときは unit で絞ってください
-  - 事業所の名前と所在地は prtr.facilities にあり、report_number で結べます
-  - 対象の物質は 2010 年度と 2023 年度に見直されています。2009 年度までの管理番号は 2010 年度からと別の体系で、同じ番号が別の物質を指します。年度をまたいで比べるときは物質の名前も確かめてください
-  - 国が推計する、届出の対象にならない事業所・家庭・自動車などからの排出量は入っていません
+    - 単位はダイオキシン類が mg-TEQ、ほかの物質が kg です。合計するときは unit で絞ってください
+    - 事業所の名前と所在地は prtr.facilities にあり、report_number で結べます
+    - 対象の物質は 2010 年度と 2023 年度に見直されています。2009 年度までの管理番号は 2010 年度からと別の体系で、同じ番号が別の物質を指します。年度をまたいで比べるときは物質の名前も確かめてください
+    - 国が推計する、届出の対象にならない事業所・家庭・自動車などからの排出量は入っていません
+  en: |-
+    Releases to the environment and transfers to sewerage or as waste of each chemical substance, as notified by business establishments. One row is one substance in one notification. Data from fiscal 2001 onward.
+
+    - The unit is mg-TEQ for dioxins and kg for other substances. Filter by unit when you sum
+    - Names and locations of business establishments are in prtr.facilities, which you can join by report_number
+    - The covered substances were revised in fiscal 2010 and fiscal 2023. The control numbers up to fiscal 2009 use a different system from those from fiscal 2010, and the same number refers to a different substance. Also check the substance name when you compare across fiscal years
+    - Emissions estimated by the national government from sources not subject to notification, such as other business establishments, households, and automobiles, are not included
 primary_key:
   - report_number
   - substance_number

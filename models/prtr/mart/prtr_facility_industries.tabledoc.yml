@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: PRTR の事業所の業種
-description: |-
-  届出をした事業所で行われる事業の業種です。1 行が 1 つの届出の 1 つの業種で、主たる業種と、ほかの業種の両方が入っています。2001 年度から収録しています。
+title:
+  ja: PRTR の事業所の業種
+  en: Industries of PRTR business establishments
+description:
+  ja: |-
+    届出をした事業所で行われる事業の業種です。1 行が 1 つの届出の 1 つの業種で、主たる業種と、ほかの業種の両方が入っています。2001 年度から収録しています。
 
-  - 業種で事業所を探すときに使います。prtr.facilities の industry は主たる業種だけです
-  - 事業所を 1 回だけ数えるときは is_main で絞ってください
+    - 業種で事業所を探すときに使います。prtr.facilities の industry は主たる業種だけです
+    - 事業所を 1 回だけ数えるときは is_main で絞ってください
+  en: |-
+    Industries of the businesses carried out at the business establishments that submitted notifications. One row is one industry in one notification, and both the principal industry and other industries are included. Data from fiscal 2001 onward.
+
+    - Use it to search for business establishments by industry. industry in prtr.facilities is the principal industry only
+    - Filter by is_main when you count each business establishment only once
 sources:
   - prtr
 columns:

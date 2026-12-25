@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 事業者別・ガスの種類別の温室効果ガス排出量
-description: |-
-  特定排出者が報告した排出量を、温室効果ガスの種類ごとに分けたテーブルです。1 行が 1 つの事業者の 1 つの区分・1 つのガスで、2006〜2020 年度を収録しています。
+title:
+  ja: 事業者別・ガスの種類別の温室効果ガス排出量
+  en: Greenhouse gas emissions by business operator and type of gas
+description:
+  ja: |-
+    特定排出者が報告した排出量を、温室効果ガスの種類ごとに分けたテーブルです。1 行が 1 つの事業者の 1 つの区分・1 つのガスで、2006〜2020 年度を収録しています。
 
-  - 事業者ごとに合計すると、greenhouse_gas.company_emissions の emissions_tco2 になります
-  - 報告の無いガスの行はありません。事業者の請求で公表されていない値（2006 年度など）の行もありません
-  - 輸送の事業者と特定荷主は、エネルギー起源 CO2 だけです
-  - 2021 年度からは、ガスの種類別の値がまとまったファイルで公表されていないので入っていません
+    - 事業者ごとに合計すると、greenhouse_gas.company_emissions の emissions_tco2 になります
+    - 報告の無いガスの行はありません。事業者の請求で公表されていない値（2006 年度など）の行もありません
+    - 輸送の事業者と特定荷主は、エネルギー起源 CO2 だけです
+    - 2021 年度からは、ガスの種類別の値がまとまったファイルで公表されていないので入っていません
+  en: |-
+    A table that splits the emissions reported by specified emitters by type of greenhouse gas. One row is one gas in one category of one business operator. It covers fiscal 2006 to 2020.
+
+    - Summing by business operator gives emissions_tco2 of greenhouse_gas.company_emissions
+    - There are no rows for gases that were not reported. There are also no rows for values that were not published at the request of the business operator (such as in fiscal 2006)
+    - Transport operators and specified consignors have energy-related CO2 only
+    - Data from fiscal 2021 is not included because values by type of gas are not published in a consolidated file
 sources:
   - ghg-reporting-results
 columns:
