@@ -82,3 +82,7 @@ git clone https://github.com/queria-io/dataset-shared.git shared  # 初回のみ
 uv sync
 bash scripts/build.sh
 ```
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
