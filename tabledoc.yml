@@ -22,14 +22,24 @@ description:
     Source: Created by processing materials from the Mandatory Greenhouse Gas Accounting and Reporting System (https://eegs.env.go.jp/ghg-santeikohyo-result/), the PRTR Information Plaza (https://www.env.go.jp/chemi/prtr/risk0.html), the Administrative Project Review visualization site (https://rssystem.go.jp), and the Ministry of the Environment website (https://www.env.go.jp/)
 image: cover.png
 topics:
-  - 環境省
-  - 温室効果ガス
-  - 排出量
-  - CO2
-  - 化学物質
-  - PRTR
-  - 行政事業レビュー
-  - 計画・通知等
+  ja:
+    - 環境省
+    - 温室効果ガス
+    - 排出量
+    - CO2
+    - 化学物質
+    - PRTR
+    - 行政事業レビュー
+    - 計画・通知等
+  en:
+    - Ministry of the Environment
+    - greenhouse gases
+    - emissions
+    - CO2
+    - chemical substances
+    - PRTR
+    - administrative project review
+    - plans and notices
 language: ja
 licenses:
   - JP-PDL-1.0
