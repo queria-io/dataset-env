@@ -13,6 +13,7 @@ description:
 
     - Use it to search for business establishments by industry. industry in prtr.facilities is the principal industry only
     - Filter by is_main when you count each business establishment only once
+primary_key: [report_number, fiscal_year, industry_code]
 sources:
   - prtr
 columns:
