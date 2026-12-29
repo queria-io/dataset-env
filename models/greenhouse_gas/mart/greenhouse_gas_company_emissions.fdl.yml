@@ -1,0 +1,170 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: greenhouse_gas.company_emissions
+title:
+  ja: 事業者別の温室効果ガス排出量
+  en: Greenhouse gas emissions by business operator
+description:
+  ja: '温室効果ガスを多く排出する事業者（特定排出者）が法律に基づいて国に報告した、年度ごとの排出量です。1 行が 1 つの事業者の 1 つの区分で、2006
+    年度から収録しています。
+
+
+    - 1 つの事業者が複数の区分で報告していると、区分ごとに行があります。特定荷主の排出量は、荷物を運んだ輸送の事業者の排出量と重なるので、国が公表する合計には入っていません。合計するときは
+    emitter_category で絞ってください
+
+    - 年度をまたいで事業者をつなぐときは emitter_code を使います。法人番号は 2023 年度からほぼ全部の行にあり、それより前はほとんど空です。emitter_code
+    で新しい年度の行と結ぶと、前の年度にも法人番号を付けられます
+
+    - 2020 年度までは集計結果資料の Excel、2021 年度からは公表制度ウェブサイトの検索結果から取っています。業種・所在地は 2021 年度から、調整後排出量は
+    2009〜2020 年度にあります
+
+    - 報告の対象は、エネルギー使用量や排出量が基準を超える事業者だけです。対象の範囲は 2009 年度に事業所単位から事業者単位に変わり、2023 年度には算定方法が変わっています
+
+    - 2006 年度に、事業者の請求で公表されていない値が 3 件あり、emissions_tco2 が NULL です
+
+    - 同じ年度・区分・コードの行が 2 つある事業者がまれにあります（2010・2013・2015・2019 年度）。配布元のまま載せています
+
+    - ガスの種類別の値は greenhouse_gas.company_emissions_by_gas にあります'
+  en: 'Emissions for each fiscal year that business operators emitting large amounts
+    of greenhouse gases (specified emitters) reported to the national government as
+    required by law. One row is one category of one business operator. Data from fiscal
+    2006 onward.
+
+
+    - A business operator that reports in more than one category has one row for each
+    category. Emissions of specified consignors overlap with those of the transport
+    operators that carried their freight, so they are not included in the total published
+    by the national government. Filter by emitter_category when you sum
+
+    - Use emitter_code to link business operators across fiscal years. The corporate
+    number is present in almost all rows from fiscal 2023, and is mostly empty before
+    that. If you join to rows of newer fiscal years by emitter_code, you can also
+    attach the corporate number to earlier fiscal years
+
+    - Data up to fiscal 2020 is taken from the Excel files of the aggregated results,
+    and data from fiscal 2021 from the search results of the disclosure system website.
+    Industry and location are available from fiscal 2021, and adjusted emissions for
+    fiscal 2009 to 2020
+
+    - Only business operators whose energy use or emissions exceed the thresholds
+    are required to report. The scope changed from a business establishment basis
+    to a business operator basis in fiscal 2009, and the calculation method changed
+    in fiscal 2023
+
+    - In fiscal 2006, three values were not published at the request of the business
+    operator, and emissions_tco2 is NULL for them
+
+    - In rare cases a business operator has two rows with the same fiscal year, category,
+    and code (fiscal 2010, 2013, 2015, and 2019). They are carried as distributed
+    by the source
+
+    - Values by type of gas are in greenhouse_gas.company_emissions_by_gas'
+sources:
+- ghg-reporting-search
+- ghg-reporting-results
+columns:
+- name: fiscal_year
+  title:
+    ja: 年度
+    en: Fiscal year
+  description:
+    ja: 排出した年度
+    en: Fiscal year of the emissions
+- name: emitter_category
+  title:
+    ja: 特定排出者の区分
+    en: Specified emitter category
+  description:
+    ja: 特定事業所排出者（事業所での排出）・特定貨物輸送事業者・特定旅客輸送事業者・特定航空輸送事業者・特定荷主のどれか
+    en: One of 特定事業所排出者 (specified business establishment emitter, for emissions at
+      establishments), 特定貨物輸送事業者 (specified freight carrier), 特定旅客輸送事業者 (specified
+      passenger carrier), 特定航空輸送事業者 (specified air carrier) or 特定荷主 (specified consignor)
+  dimension: categorical
+- name: emitter_code
+  title:
+    ja: 特定排出者コード
+    en: Specified emitter code
+  description:
+    ja: 制度が事業者に付ける 9 桁のコード。先頭の 0 を含む
+    en: 9-digit code that the system assigns to the business operator. Includes leading
+      0
+- name: legal_entity_number
+  title:
+    ja: 法人番号
+    en: Corporate number
+  description:
+    ja: 配布元に無いとき、13 桁でないときは NULL
+    en: NULL when missing from the distribution source or not 13 digits
+  entity: jp.legal_entity
+- name: company_name
+  title:
+    ja: 事業者名
+    en: Operator name
+- name: industry
+  title:
+    ja: 業種
+    en: Industry
+  description:
+    ja: 主たる事業の業種名（日本標準産業分類の中分類の名称）。2021 年度から
+    en: Industry name of the main business (name of the Japan Standard Industrial
+      Classification major group). From fiscal year 2021
+  dimension: categorical
+- name: prefecture
+  title:
+    ja: 都道府県
+    en: Prefecture
+  description:
+    ja: 事業者の所在地。2021 年度から
+    en: Location of the business operator. From fiscal year 2021
+- name: city_and_county
+  title:
+    ja: 市区町村
+    en: Municipality
+  description:
+    ja: 事業者の所在地。2021 年度から
+    en: Location of the business operator. From fiscal year 2021
+- name: emissions_tco2
+  title:
+    ja: 温室効果ガス算定排出量（tCO2）
+    en: Calculated greenhouse gas emissions (tCO2)
+  description:
+    ja: 二酸化炭素に換算したトン。特定事業所排出者は全部のガスの合計で、発電所・熱供給施設の排出量は電気や熱を使った側に配分した後の値。輸送の事業者と特定荷主はエネルギー起源
+      CO2
+    en: Metric tons of carbon dioxide equivalent. For specified business establishment
+      emitters, the total of all gases, with emissions of power plants and heat supply
+      facilities as values after allocation to the users of the electricity and heat.
+      For transport operators and specified consignors, energy-related CO2
+- name: adjusted_emissions_tco2
+  title:
+    ja: 調整後温室効果ガス排出量（tCO2）
+    en: Adjusted greenhouse gas emissions (tCO2)
+  description:
+    ja: クレジットの無効化量などを控除した排出量。2009〜2020 年度の特定事業所排出者だけ
+    en: Emissions after deducting retired credits and the like. Only for specified
+      business establishment emitters in fiscal years 2009 to 2020
+- name: energy_co2_before_allocation_tco2
+  title:
+    ja: エネルギー起源 CO2（発電所等配分前、tCO2）
+    en: Energy-related CO2 (before allocation of power plant and other emissions,
+      tCO2)
+  description:
+    ja: 発電所・熱供給施設を持つ事業者が、他人に供給した電気や熱の分も含めて燃料の使用で排出した CO2。emissions_tco2 には含まれない参考の値。2020
+      年度まで
+    en: CO2 emitted through fuel use by business operators with power plants or heat
+      supply facilities, including the portion for electricity and heat supplied to
+      others. A reference value not included in emissions_tco2. Up to fiscal year
+      2020
+- name: url
+  title:
+    ja: 事業者のページ
+    en: Business operator page
+  description:
+    ja: 公表制度ウェブサイトの事業者のページ。2021 年度から
+    en: Page of the business operator on the disclosure system website. From fiscal
+      year 2021
+- name: source_url
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: この行を取り出したファイルの URL
+    en: URL of the file from which this row was extracted
